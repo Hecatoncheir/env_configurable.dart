@@ -22,14 +22,18 @@ dependencies:
       path: env_annotation
 
 dev_dependencies:
-  build_runner: ^2.16.2
+  build_runner: ^2.16.2+1
   env_configurable:
     git:
       url: https://github.com/Hecatoncheir/env_configurable.dart.git
+      ref: 3.4.1
       path: env_configurable
 ```
 
-Затем выполните `dart pub get`.
+Затем выполните `dart pub get`. Генератор поддерживает `build` версий
+`>=4.0.10 <6.0.0`. Для `build` 5.x потребуется `source_gen` 4.3.1 или новее
+в пределах 4.x. Если проект уже использует `build` 4.x, переходить на 5.x
+для обновления генератора не требуется.
 
 ## Использование
 
@@ -120,16 +124,19 @@ dart analyze --fatal-infos
 
 Изменения описаны в [CHANGELOG.md](CHANGELOG.md). Архивы пакетов доступны в [GitHub Releases](https://github.com/Hecatoncheir/env_configurable.dart/releases).
 
-CI проверяет оба пакета и генерацию примера на Dart 3.13.5. Для выпуска следующей версии:
+CI проверяет оба пакета на Dart 3.14.4. Генерация примера проверяется с
+`build` 4.x на Dart 3.13.5 и с `build` 5.x на Dart 3.14.4.
+
+Порядок выпуска следующей версии
 
 1. Обновите `version` в `env_annotation/pubspec.yaml` и `env_configurable/pubspec.yaml`.
 2. Добавьте раздел версии в общий CHANGELOG и обновите журналы пакетов.
-3. Проверьте заметки: `python3 tool/release_notes.py 3.4.0 /tmp/release-notes.md`, подставив новую версию.
+3. Проверьте заметки командой `python3 tool/release_notes.py 3.4.1 /tmp/release-notes.md`, подставив новую версию.
 4. Отправьте коммит в `master`, затем создайте и отправьте тег этой версии:
 
 ```sh
-git tag -a 3.4.0 -m 'Релиз 3.4.0'
-git push origin 3.4.0
+git tag -a 3.4.1 -m 'Релиз 3.4.1'
+git push origin 3.4.1
 ```
 
 Workflow выпуска повторяет проверки и создаёт GitHub Release с заметками, архивами исходников двух пакетов и контрольными суммами SHA-256. Версии пакетов должны совпадать с тегом; теги с префиксом `v` также поддерживаются. Публикация на pub.dev в этот процесс не входит. Если workflow завершился с ошибкой, исправьте причину и повторите запуск через GitHub Actions.

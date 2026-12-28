@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: '3.13.5'
+          sdk: '3.14.4'
       - name: Загрузить зависимости
         run: dart pub get
       - name: Проверить форматирование
@@ -37,9 +37,17 @@ jobs:
         run: dart test
 
   example:
-    name: Генерация примера
+    name: Генерация примера с build ${{ matrix.build }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build: '^4.0.10'
+            sdk: '3.13.5'
+          - build: '^5.0.0'
+            sdk: '3.14.4'
     defaults:
       run:
         working-directory: example
@@ -47,12 +55,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: '3.13.5'
-      - name: Загрузить зависимости
-        run: dart pub get
+          sdk: ${{ matrix.sdk }}
+      - name: Выбрать версию build для примера
+        run: dart pub add 'dev:build:${{ matrix.build }}'
       - name: Проверить форматирование исходников
         run: dart format --output=none --set-exit-if-changed lib/example.dart
       - name: Сгенерировать конфигурацию
-        run: dart run build_runner build
+        run: |
+          rm lib/example.g.dart
+          dart run build_runner build
+          git diff --exit-code -- lib/example.g.dart
       - name: Статический анализ
         run: dart analyze --fatal-infos

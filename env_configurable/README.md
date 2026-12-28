@@ -12,14 +12,18 @@ dependencies:
       path: env_annotation
 
 dev_dependencies:
-  build_runner: ^2.16.2
+  build_runner: ^2.16.2+1
   env_configurable:
     git:
       url: https://github.com/Hecatoncheir/env_configurable.dart.git
+      ref: 3.4.1
       path: env_configurable
 ```
 
 Выполните `dart pub get`, добавьте `@EnvConfigurable()` к классу, директиву `part 'имя_файла.g.dart';` и фабрику, вызывающую `_$ИмяКлассаFromEnvironment()`. Конструктор должен принимать поля как именованные параметры. Полный исходник приведён в [основном README](../README.md#использование).
+
+Генератор совместим с `build` от 4.0.10 до конца ветки 5.x. Пример на
+`build` 4.x проверяется с `build_runner` 2.16.2+1, а на `build` 5.x с 2.17.2.
 
 ## Генерация
 

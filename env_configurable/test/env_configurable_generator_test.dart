@@ -1,6 +1,6 @@
+import 'package:build/build.dart';
 import 'package:build_test/build_test.dart';
-import 'package:env_configurable/env_configurable_generator.dart';
-import 'package:source_gen/source_gen.dart' hide Generator;
+import 'package:env_configurable/builder.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -9,9 +9,7 @@ void main() {
     // в свежем контейнере CI — сначала собирает сводку SDK. В образе CI под
     // эмуляцией тридцати секунд на это не хватило.
     test('EnvConfigurableGenerator', () async {
-      final builder = SharedPartBuilder([
-        EnvConfigurableGenerator(),
-      ], 'env_configurable');
+      final builder = envConfigurable(BuilderOptions.empty);
 
       const sourceAssets = {
         'env_configurable|test/example.dart': '''
